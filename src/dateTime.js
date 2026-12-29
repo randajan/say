@@ -1,14 +1,3 @@
-/**
- * Shared date/time formatting options used by `say.date`, `say.time`, and
- * `say.dateTime`.
- *
- * `style` controls the default component width for year/month/day/hour/minute/
- * second. Any option with value `null`, `"none"`, or `"hide"` is removed before
- * calling the native formatter.
- *
- * @typedef {Intl.DateTimeFormatOptions & object} DateTimeOptions
- * @property {"numeric"|"2-digit"} [style="numeric"] Default component style.
- */
 
 const formatRem = {
     Date: ["hour", "minute", "second", "dayPeriod"],
@@ -36,18 +25,6 @@ const formatStyles = {
     }
 };
 
-/**
- * Formats a valid Date with the locale-aware native Date API.
- *
- * Empty `formatMethod` calls `toLocaleString`, `"Date"` calls
- * `toLocaleDateString`, and `"Time"` calls `toLocaleTimeString`.
- *
- * @param {Date} date Valid Date instance.
- * @param {string} localeId Locale identifier forwarded to the native formatter.
- * @param {DateTimeOptions} [formatOpt={}]
- * @param {""|"Date"|"Time"} [formatMethod=""]
- * @returns {string}
- */
 export const formatDateTime = (date, localeId, formatOpt={}, formatMethod="")=>{
     const { style="numeric", ...passOpt } = formatOpt;
 

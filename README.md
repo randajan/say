@@ -62,11 +62,22 @@ import Lexicon, { Lexicon as LexiconClass, Locale, Say } from "@randajan/say";
 ### Locale defaults
 
 ```js
-import en from "@randajan/say/locale/en";
-import de from "@randajan/say/locale/de";
-import cs from "@randajan/say/locale/cs";
-import sk from "@randajan/say/locale/sk";
-import pl from "@randajan/say/locale/pl";
+import en from "@randajan/say/en";
+import de from "@randajan/say/de";
+import cs from "@randajan/say/cs";
+import sk from "@randajan/say/sk";
+import pl from "@randajan/say/pl";
+```
+
+## TypeScript
+
+The package includes TypeScript declarations for the main API and built-in locales. Types such as `LexiconOptions`, `LocaleOptions`, `InflectOptions`, and `DateTimeOptions` can be imported from the main package:
+
+```ts
+import Lexicon, { type LexiconOptions } from "@randajan/say";
+
+const options: LexiconOptions = { locales: ["en"] };
+const lexicon = new Lexicon(options);
 ```
 
 ## Mental Model
@@ -89,12 +100,13 @@ say.dateTime("2024-01-02T03:04:05.678Z");
 
 ## API
 
-### `new Lexicon({ locales, translations, parent, dateOptions } = {})`
+### `new Lexicon({ locales, translations, parent, dateOptions, SayClass } = {})`
 
 - `locales`: array of `Locale | string | object`.
 - `translations`: `Record<string, string[]>` aligned by `locales` index.
 - `parent`: optional parent `Lexicon`.
 - `dateOptions`: shared defaults for `say.date`, `say.time`, and `say.dateTime`.
+- `SayClass`: optional `Say` subclass used when calling `select` (defaults to `Say`).
 
 Locale IDs are matched exactly (`"en"` is not `"en-GB"`).
 
@@ -191,13 +203,10 @@ Replaces all letter words in `text` using `say`.
 
 ### `say.random(filter, fallback = "")`
 
-Returns a random phrase id from entries available for the current locale and matching `filter`. If no entry matches, returns `fallback`.
-
-The returned value is the phrase id, not the translated phrase.
+Returns a random translated phrase from entries available for the current locale whose phrase ID matches `filter`. If no entry matches, returns `fallback`.
 
 ```js
-const phraseId = say.random((phraseId) => phraseId.startsWith("tip."), "tip.default");
-const text = say(phraseId);
+const text = say.random((phraseId) => phraseId.startsWith("tip."), "No tips available");
 ```
 
 ### `new Locale({ ... })`
