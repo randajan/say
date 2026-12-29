@@ -149,7 +149,9 @@ export class Lexicon {
     extend({ locales, translations, dateOptions} = {}) {
         if (!locales) { locales = this.locales; }
         if (!dateOptions) { dateOptions = this.dateOptions; }
-        return new Lexicon({locales, translations, dateOptions, parent:this});
+        const SayClass = this.#SayClass;
+        const Lexicon = this.constructor;
+        return new Lexicon({locales, translations, dateOptions, parent:this, SayClass});
     }
     
     addSibling(sibling) {

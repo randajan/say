@@ -154,7 +154,9 @@ Returns a callable `Say` instance bound to resolved `Locale`.
 
 Creates a child `Lexicon` with `parent = this`.
 
-If `dateOptions` is omitted, the child keeps the parent's date/time defaults.
+If `dateOptions` is omitted, the child keeps the parent's date/time defaults. The child also inherits the parent's `SayClass`.
+
+For a `Lexicon` subclass, `extend` constructs a new instance of that same subclass. Its constructor must accept an options object compatible with `LexiconOptions` and pass the options to `super`.
 
 ### `lexicon.addSibling(lexicon)`
 

@@ -95,7 +95,7 @@ export class Lexicon {
     resolveLocaleSiblings(localeId: string, seen?: WeakSet<object>): Locale | undefined;
     resolveLocale(localeId: string, throwError?: true, seen?: WeakSet<object>): Locale;
     resolveLocale(localeId: string, throwError: false, seen?: WeakSet<object>): Locale | undefined;
-    extend(options?: LexiconExtendOptions): Lexicon;
+    extend(options?: LexiconExtendOptions): this;
     addSibling(sibling: Lexicon): this;
     select(localeId: string): Say;
 }
